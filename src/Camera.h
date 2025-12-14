@@ -2,7 +2,7 @@
 #define CAMERA_CLASS_H
 #define GLM_ENABLE_EXPERIMENTAL
 
-#include<glad.h>
+#include<include/glad.h>
 #include<GLFW/glfw3.h>
 #include<glm/glm.hpp>
 #include<glm/gtc/matrix_transform.hpp>
@@ -30,7 +30,7 @@ public:
 
 	// Adjust the speed of the camera and it's sensitivity when looking around
 	float speed = 0.1f;
-	float sensitivity = 50.0f;
+	float sensitivity = 100.0f;
 
 	// Camera constructor to set up initial values
 	Camera(int width, int height, glm::vec3 position);

@@ -166,7 +166,7 @@ private:
     // Вывод координат в консоль
     void printCoordinates()
     {
-        std::cout << "Position: (" << Position.x << ", " << Position.z << ")" << std::endl;
+        // std::cout << "Position: (" << Position.x << ", " << Position.z << ")" << std::endl;
     }
     
     // Обновление векторов камеры с учетом покачивания
@@ -347,7 +347,7 @@ public:
         corridorPolygon.push_back(Point(0.7f, -7.7f));
         corridorPolygon.push_back(Point(0.7f, 2.2f));
         
-        std::cout << "Corridor initialized with " << corridorPolygon.size() << " points" << std::endl;
+        // std::cout << "Corridor initialized with " << corridorPolygon.size() << " points" << std::endl;
     }
     
     // returns the view matrix with bob effect
@@ -438,32 +438,32 @@ public:
                         OriginalPosition.x = slidePos.x;
                         OriginalPosition.z = slidePos.y;
                         OriginalPosition.y = FixedHeight;
-                        if (shouldPrintCoordinates) {
-                            std::cout << "Sliding along wall: ";
-                        }
+                        // if (shouldPrintCoordinates) {
+                        //     std::cout << "Sliding along wall: ";
+                        // }
                     } else {
                         isMoving = false; // Не можем двигаться
-                        if (shouldPrintCoordinates) {
-                            std::cout << "Blocked by wall: ";
-                        }
+                        // if (shouldPrintCoordinates) {
+                        //     std::cout << "Blocked by wall: ";
+                        // }
                         updateBob(deltaTime);
                         applyBobToPosition();
                         return;
                     }
                 } else {
                     isMoving = false;
-                    if (shouldPrintCoordinates) {
-                        std::cout << "Movement blocked by wall: ";
-                    }
+                    // if (shouldPrintCoordinates) {
+                    //     std::cout << "Movement blocked by wall: ";
+                    // }
                     updateBob(deltaTime);
                     applyBobToPosition();
                     return;
                 }
             } else {
                 isMoving = false;
-                if (shouldPrintCoordinates) {
-                    std::cout << "Cannot determine wall: ";
-                }
+                // if (shouldPrintCoordinates) {
+                //     std::cout << "Cannot determine wall: ";
+                // }
                 updateBob(deltaTime);
                 applyBobToPosition();
                 return;
@@ -538,9 +538,9 @@ public:
         FixedHeight = newHeight;
         OriginalPosition.y = FixedHeight;
         Position.y = FixedHeight + bobVerticalOffset;
-        if (shouldPrintCoordinates) {
-            std::cout << "Height changed to: " << FixedHeight << std::endl;
-        }
+        // if (shouldPrintCoordinates) {
+        //     std::cout << "Height changed to: " << FixedHeight << std::endl;
+        // }
     }
     
     // Получение текущей фиксированной высоты
@@ -558,10 +558,10 @@ public:
     // Принудительный вывод текущих координат
     void PrintCurrentCoordinates()
     {
-        printCoordinates();
-        std::cout << "Inside corridor: " << (IsInsideCorridor() ? "Yes" : "No") << std::endl;
-        std::cout << "Bob offsets - Horizontal: " << bobHorizontalOffset 
-                  << ", Vertical: " << bobVerticalOffset << std::endl;
+        // printCoordinates();
+        // std::cout << "Inside corridor: " << (IsInsideCorridor() ? "Yes" : "No") << std::endl;
+        // std::cout << "Bob offsets - Horizontal: " << bobHorizontalOffset 
+        //           << ", Vertical: " << bobVerticalOffset << std::endl;
     }
     
     // Включение/выключение автоматического вывода координат
@@ -578,7 +578,7 @@ public:
     {
         bobTimer = 0.0f; // Сброс таймера при изменении параметров
         // Эти параметры можно сохранить как поля класса если нужно их динамически менять
-        std::cout << "Bob parameters updated" << std::endl;
+        // std::cout << "Bob parameters updated" << std::endl;
     }
     
     // Включение/выключение эффекта покачивания
@@ -591,7 +591,7 @@ public:
             lastVerticalBob = 0.0f;
             Position = OriginalPosition;
         }
-        std::cout << "Bob effect " << (enabled ? "enabled" : "disabled") << std::endl;
+        // std::cout << "Bob effect " << (enabled ? "enabled" : "disabled") << std::endl;
     }
 };
 

@@ -74,7 +74,7 @@ int main()
     // build, compile shaders and load model
     Shader skyboxShader("../shaders/skybox.vs", "../shaders/skybox.fs");
     Shader lightingShader("../shaders/multiple_lights.vs", "../shaders/multiple_lights.fs");
-    Model ourModel("../jps/source/Street.obj");
+    Model ourModel("../res/scene/Street.obj");
 
     #pragma region skybox
     float skyboxVertices[] = {
@@ -132,12 +132,12 @@ int main()
     glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
     vector<std::string> faces
     {
-        ("../models/skybox/right.png"),
-        ("../models/skybox/left.png"),
-        ("../models/skybox/top.png"),
-        ("../models/skybox/bottom.png"),
-        ("../models/skybox/front.png"),
-        ("../models/skybox/back.png")
+        ("../res/skybox/right.png"),
+        ("../res/skybox/left.png"),
+        ("../res/skybox/top.png"),
+        ("../res/skybox/bottom.png"),
+        ("../res/skybox/front.png"),
+        ("../res/skybox/back.png")
     };
     unsigned int cubemapTexture = loadCubemap(faces);
     skyboxShader.use();

@@ -6,6 +6,7 @@ project(OpenGLProject)
 find_package(OpenGL REQUIRED)
 find_package(glfw3 REQUIRED)
 find_package(GLEW REQUIRED)
+find_package(assimp REQUIRED)
 
 file(GLOB_RECURSE SOURCES "src/*.cpp" "src/*.c")
 file(GLOB_RECURSE HEADERS "src/*.h" "src/*.hpp")
@@ -16,6 +17,7 @@ target_link_libraries(main
     OpenGL::GL 
     GLEW::GLEW 
     glfw
+    assimp::assimp 
 )
 
 # Включение директорий

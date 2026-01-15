@@ -14,6 +14,10 @@ void scroll_callback(GLFWwindow* window, double xoffset, double yoffset);
 void processInput(GLFWwindow *window);
 unsigned int loadCubemap(vector<std::string> faces);
 
+
+glm::vec3 dirLightDirection(-0.2f, -1.0f, -0.3f);
+float dirLightSpeed = 0.5f; // Скорость изменения
+
 // settings
 const unsigned int SCR_WIDTH = 1920;
 const unsigned int SCR_HEIGHT = 1080;
@@ -23,12 +27,13 @@ Camera camera(glm::vec3(0.1f, 1.0f, 1.0f));
 float lastX = SCR_WIDTH / 2.0f;
 float lastY = SCR_HEIGHT / 2.0f;
 bool firstMouse = true;
+bool flashlightOn = true; 
 
 // timing
 float deltaTime = 0.0f;
 float lastFrame = 0.0f;
 
-glm::vec3 lightPos(1.2f, 5.0f, 2.0f);
+// glm::vec3 lightPos(-0.19f, 20.5f, -8.9f);
 
 int main()
 {
@@ -75,6 +80,7 @@ int main()
     Shader skyboxShader("../shaders/skybox.vs", "../shaders/skybox.fs");
     Shader lightingShader("../shaders/multiple_lights.vs", "../shaders/multiple_lights.fs");
     Model ourModel("../res/scene/Street.obj");
+    
 
     #pragma region skybox
     float skyboxVertices[] = {
@@ -148,8 +154,8 @@ int main()
     glm::vec3 pointLightPositions[] = {
         glm::vec3( 0.01f,  2.2f,  -0.16f),
         glm::vec3( 0.01f,  0.3f, -4.0f),
-        glm::vec3( 0.01f,  2.0f, -12.0f),
-        glm::vec3( 0.01f,  2.0f, -3.0f)
+        glm::vec3( 0.7f,  1.0f, -0.7f),
+        glm::vec3( 0.72f,  2.0f, -8.6f)
     };
     
     while (!glfwWindowShouldClose(window))
@@ -173,12 +179,20 @@ int main()
         // set lighting uniforms
         lightingShader.setVec3("viewPos", camera.Position);
         lightingShader.setFloat("material.shininess", 32.0f);
-
+        
         // directional light
+        // dirLightDirection.x, dirLightDirection.y, dirLightDirection.z
         lightingShader.setVec3("dirLight.direction", -0.2f, -1.0f, -0.3f);
-        lightingShader.setVec3("dirLight.ambient", 0.05f, 0.05f, 0.05f);
-        lightingShader.setVec3("dirLight.diffuse", 0.4f, 0.4f, 0.4f);
+
+        lightingShader.setVec3("dirLight.ambient", 0.3f, 0.24f, 0.14f);
+        // lightingShader.setVec3("dirLight.ambient", 0.3f, 0.24f, 0.14f);
+
+        lightingShader.setVec3("dirLight.diffuse", 0.7f, 0.42f, 0.26f);
+        // lightingShader.setVec3("dirLight.diffuse", 0.7f, 0.42f, 0.26f);
+
         lightingShader.setVec3("dirLight.specular", 0.5f, 0.5f, 0.5f);
+        // lightingShader.setVec3("dirLight.specular", 0.5f, 0.5f, 0.5f);
+
         
         // point lights
         for (int i = 0; i < 4; i++)
@@ -197,8 +211,19 @@ int main()
         lightingShader.setVec3("spotLight.position", camera.Position);
         lightingShader.setVec3("spotLight.direction", camera.Front);
         lightingShader.setVec3("spotLight.ambient", 0.0f, 0.0f, 0.0f);
-        lightingShader.setVec3("spotLight.diffuse", 1.0f, 1.0f, 1.0f);
-        lightingShader.setVec3("spotLight.specular", 1.0f, 1.0f, 1.0f);
+
+        if (flashlightOn)
+        {
+            lightingShader.setVec3("spotLight.diffuse", 1.0f, 1.0f, 1.0f);
+            lightingShader.setVec3("spotLight.specular", 1.0f, 1.0f, 1.0f);
+        }
+        else
+        {
+            lightingShader.setVec3("spotLight.diffuse", 0.0f, 0.0f, 0.0f);
+            lightingShader.setVec3("spotLight.specular", 0.0f, 0.0f, 0.0f);
+        }
+
+
         lightingShader.setFloat("spotLight.constant", 1.0f);
         lightingShader.setFloat("spotLight.linear", 0.09f);
         lightingShader.setFloat("spotLight.quadratic", 0.032f);
@@ -251,6 +276,40 @@ void processInput(GLFWwindow *window)
         camera.ProcessKeyboard(LEFT, deltaTime);
     if (glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS)
         camera.ProcessKeyboard(RIGHT, deltaTime);
+    
+    static bool fKeyPressed = false;
+    bool fKeyCurrentlyPressed = glfwGetKey(window, GLFW_KEY_F) == GLFW_PRESS;
+    
+    if (fKeyCurrentlyPressed && !fKeyPressed)
+    {
+        flashlightOn = !flashlightOn; // Переключение
+        fKeyPressed = true;
+    }
+    else if (!fKeyCurrentlyPressed && fKeyPressed)
+    {
+        fKeyPressed = false; // Сбрасываем флаг, когда клавиша отпущена
+    }
+
+
+    if (glfwGetKey(window, GLFW_KEY_UP) == GLFW_PRESS)
+        dirLightDirection.y += dirLightSpeed * deltaTime;
+    if (glfwGetKey(window, GLFW_KEY_DOWN) == GLFW_PRESS)
+        dirLightDirection.y -= dirLightSpeed * deltaTime;
+    if (glfwGetKey(window, GLFW_KEY_RIGHT) == GLFW_PRESS)
+        dirLightDirection.x += dirLightSpeed * deltaTime;
+    if (glfwGetKey(window, GLFW_KEY_LEFT) == GLFW_PRESS)
+        dirLightDirection.x -= dirLightSpeed * deltaTime;
+    if (glfwGetKey(window, GLFW_KEY_PAGE_UP) == GLFW_PRESS)
+        dirLightDirection.z += dirLightSpeed * deltaTime;
+    if (glfwGetKey(window, GLFW_KEY_PAGE_DOWN) == GLFW_PRESS)
+        dirLightDirection.z -= dirLightSpeed * deltaTime;
+
+
+    std::cout << dirLightDirection.x << " " << dirLightDirection.y << " " << dirLightDirection.z << std::endl;
+
+    // Сброс к исходному положению
+    if (glfwGetKey(window, GLFW_KEY_R) == GLFW_PRESS)
+        dirLightDirection = glm::vec3(-0.2f, -1.0f, -0.3f);
 }
 
 // glfw: whenever the window size changed (by OS or user resize) this callback function executes

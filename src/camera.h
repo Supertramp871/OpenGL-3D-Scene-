@@ -21,11 +21,11 @@ enum Camera_Movement {
 // Default camera values
 const float YAW = -90.0f;
 const float PITCH = -20.0f;
-const float SPEED = 1.0f;
+const float SPEED = 3.0f;
 const float SENSITIVITY = 0.1f;
 const float ZOOM = 50.0f;
 const float FIXED_HEIGHT = 1.32f;
-const float SLIDE_EPSILON = 0.01f;  // Погрешность для скольжения
+const float SLIDE_EPSILON = 0.01f; 
 
 // Параметры покачивания (bob)
 const float BOB_FREQUENCY = 2.0f;    // Частота покачивания (шагов в секунду)
@@ -42,7 +42,6 @@ struct Point {
     glm::vec2 toVec2() const { return glm::vec2(x, z); }
 };
 
-// Камера с фиксированной высотой, ограничением движения и покачиванием
 class Camera
 {
 private:
@@ -166,7 +165,7 @@ private:
     // Вывод координат в консоль
     void printCoordinates()
     {
-        // std::cout << "Position: (" << Position.x << ", " << Position.z << ")" << std::endl;
+        // std::cout << "Position: (" << Position.x << ", " << Position.y << ", " << Position.z << ")" << std::endl;
     }
     
     // Обновление векторов камеры с учетом покачивания
